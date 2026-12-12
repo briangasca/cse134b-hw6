@@ -1,0 +1,37 @@
+---
+layout: layouts/base.njk
+stylesheets:
+  - projects.css
+  - repo-activity.css
+---
+        <p><a href="/projects/">← All projects</a></p>
+
+        <article class="project-detail">
+            <header>
+                <h1>{{ title }}</h1>
+                <p>{{ dates }}</p>
+            </header>
+            <p>{{ summary }}</p>
+            <p><b>Technologies:</b> {{ technologies | join(", ") }}</p>
+            {%- if image %}
+            <img src="{{ image }}" alt="{{ imageAlt }}">
+            {%- endif %}
+{{ content | safe }}
+        </article>
+        {%- if repo %}
+
+        <section class="repo-section" aria-labelledby="repo-activity-heading">
+            <h2 id="repo-activity-heading">Latest changes on GitHub</h2>
+            <p>Curious whether {{ title }} is still being worked on? This list loads the most recent commits straight from the project's GitHub repository, so you can see what changed and open any commit to read the code.</p>
+            <repo-activity id="repo-activity-widget" repo="{{ repo }}">
+                <p>The live commit list needs JavaScript. You can still <a href="https://github.com/{{ repo }}/commits">view the commit history on GitHub</a>.</p>
+            </repo-activity>
+            <button type="button" id="toggle-merges" class="repo-toggle" aria-controls="repo-activity-widget" aria-pressed="false" hidden>Hide merge commits</button>
+        </section>
+        <script src="/repo-activity.js" defer></script>
+        {%- else %}
+
+        <p>The source code for {{ title }} isn't public, so there's no commit history to show.</p>
+        {%- endif %}
+
+        <p>Want to work together? <a href="/contact/">Send me a message</a> or go <a href="/projects/">back to all projects</a>.</p>

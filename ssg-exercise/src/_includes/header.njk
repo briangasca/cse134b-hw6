@@ -1,0 +1,13 @@
+<header>
+    <p><b>Brian Gasca</b></p>
+    <nav>
+        <ul class="navbar">
+            <li><a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>Home</a></li>
+            <li><a href="/about/"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About</a></li>
+            <li><a href="/projects/"{% if page.url.startsWith("/projects/") %} aria-current="page"{% endif %}>Projects</a></li>
+            <li><a href="/contact/"{% if page.url.startsWith("/contact/") %} aria-current="page"{% endif %}>Contact</a></li>
+            <li><a href="/resume.pdf" target="_blank">Resume</a></li>
+            <li><a href="/experiments/"{% if page.url == "/experiments/" %} aria-current="page"{% endif %}>Experiments</a></li>
+        </ul>
+    </nav>
+</header>

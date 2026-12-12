@@ -1,0 +1,51 @@
+---
+layout: layouts/base.njk
+title: Projects | Brian Gasca Portfolio
+stylesheets:
+  - projects.css
+---
+        <h1>Projects</h1>
+        <p>My projects include tools for studying, campus IT scheduling, and coordinating deliveries. Each entry describes what the application does and the technologies involved. Open a project to read about my contribution.</p>
+        <dialog open>
+            <p>These entries are summaries, view the whole projects on <a href="https://github.com/briangasca">GitHub!</a>.</p>
+            <form method="dialog">
+                <button>Dismiss</button>
+            </form>
+        </dialog>
+
+        {%- for project in collections.projects %}
+
+        <project-entry>
+            <article>
+                <header>
+                    <h2><a href="{{ project.url }}">{{ project.data.title }}</a></h2>
+                    <p>{{ project.data.dates }}</p>
+                </header>
+                <p>{{ project.data.summary }}</p>
+                <p><b>Technologies:</b> {{ project.data.technologies | join(", ") }}</p>
+                {%- if project.data.repo %}
+                <p>Its page shows the latest commits from GitHub.</p>
+                {%- endif %}
+                <p><a href="{{ project.url }}">Read more about {{ project.data.title }}</a></p>
+            </article>
+            {%- if project.data.image %}
+            <img src="{{ project.data.image }}" alt="{{ project.data.imageAlt }}">
+            {%- endif %}
+        </project-entry>
+        {%- endfor %}
+
+        <p>Want to work together? <a href="/contact/">Send me a message</a> or <a href="/resume.pdf" target="_blank">view my resume</a>.</p>
+
+        <hello-world></hello-world>
+        <noscript>
+            <p>The Hello World console message needs JavaScript, but it's turned off.</p>
+        </noscript>
+        <script>
+            class HelloWorld extends HTMLElement {
+                connectedCallback() {
+                    console.log("Hello World!");
+                }
+            }
+
+            customElements.define("hello-world", HelloWorld);
+        </script>

@@ -1,0 +1,33 @@
+---
+layout: layouts/base.njk
+title: Contact (No JS) | Brian Gasca Portfolio
+permalink: /contact/no-js/
+stylesheets:
+  - form-no-js.css
+---
+    <h1>Contact</h1>
+
+    <form method="POST" action="https://httpbin.org/post">
+        <p>All fields are required. Name can be 1 to 100 characters. Comments must be 10 to 1,000 characters so there is enough detail to respond to.</p>
+
+        <div>
+            <label for="name_input">Name (required):</label>
+            <input type="text" id="name_input" name="name" autocomplete="name" required minlength="1" maxlength="100">
+        </div>
+
+        <div>
+            <label for="email_input">Email (required):</label>
+            <input type="email" id="email_input" name="email" autocomplete="email" required>
+        </div>
+
+        <div>
+            <label for="comments_input">Comments (required, 10 to 1,000 characters):</label>
+            <textarea id="comments_input" name="comments" required minlength="10" maxlength="1000"></textarea>
+        </div>
+
+        <input type="hidden" name="possible_bot" value="true">
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <p>Back to the <a href="/contact/">contact form with live validation</a>.</p>

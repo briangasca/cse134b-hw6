@@ -1,0 +1,56 @@
+---
+layout: layouts/base.njk
+title: Experiments | Brian Gasca Portfolio
+stylesheets:
+  - experiments.css
+  - fact-box.css
+scripts:
+  - fact-box.js
+---
+        <h1>Experiments</h1>
+        <p>Demos of HTML features and Web Components I've built for class. They aren't part of my projects.</p>
+
+        <section id="fact-box" class="fact-section">
+            <fact-box id="fact-box-widget">
+                <noscript>
+                    <h2>Fact Box</h2>
+                    <p>Enable JavaScript to load live data for this widget.</p>
+                </noscript>
+            </fact-box>
+            <button type="button" id="toggle-compact" class="fact-toggle" aria-controls="fact-box-widget" hidden>Hide source details</button>
+        </section>
+
+        <section>
+            <h2>Audio</h2>
+            <audio controls>
+                <source src="/experiments_audio.mp3" type="audio/mpeg">
+            </audio>
+        </section>
+
+        <section>
+            <h2>Video</h2>
+            <video controls width="320">
+                <source src="/experiments_video.mp4" type="video/mp4">
+            </video>
+        </section>
+
+        <section>
+            <h2>Canvas</h2>
+            <canvas id="canvas-test" width="200" height="100">A black square drawn on a canvas</canvas>
+            <script>
+                // making a black square
+                const ctx = document.getElementById("canvas-test").getContext("2d");
+                ctx.fillRect(10, 10, 80, 80);
+            </script>
+        </section>
+
+        <section>
+            <h2>Template</h2>
+            <p>Template p tag</p>
+            <template id="project-card">
+                <article>
+                    <h3>Project title</h3>
+                    <p>Project description.</p>
+                </article>
+            </template>
+        </section>
