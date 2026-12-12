@@ -4,7 +4,7 @@
     {
       "name": "eleventy",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "ssg-exercise", "start"],
+      "runtimeArgs": ["start"],
       "port": 8080
     }
   ]

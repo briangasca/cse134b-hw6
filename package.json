@@ -1,7 +1,7 @@
 {
-  "name": "ssg-exercise",
+  "name": "cse134b-hw6",
   "version": "1.0.0",
-  "description": "Eleventy exercise: Home and About pages sharing one footer include",
+  "description": "Brian Gasca portfolio built with Eleventy",
   "scripts": {
     "build": "eleventy",
     "start": "eleventy --serve"
@@ -13,5 +13,8 @@
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8"
   },
-  "private": true
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  }
 }
